@@ -88,8 +88,15 @@
     ]
   },
   "projects": {
-    "source": "pinned",
-    "repos": [],
+    "source": "manual",
+    "repos": [
+      "libcore",
+      "Bjork133",
+      "RAFT-encypter",
+      "encui-py",
+      "conway-aes",
+      "encui"
+    ],
     "overrides": {},
     "empty": "No description yet.",
     "fork": "Fork"
@@ -120,10 +127,6 @@
       {
         "icon": "brand:github",
         "url": "https://github.com/Bjork133"
-      },
-      {
-        "icon": "brand:gmail",
-        "url": "https://gmail.com/uu/#inbox"
       }
     ],
     "variant": "chip",
@@ -131,19 +134,6 @@
     "card": true
   },
   "buttons": {
-    "items": [
-      {
-        "icon": "language",
-        "label": "My website",
-        "url": "https://example.com",
-        "style": "filled"
-      },
-      {
-        "icon": "book_2",
-        "label": "All repositories",
-        "url": "",
-        "style": "tonal"
-      }
-    ]
+    "items": []
   }
 }
