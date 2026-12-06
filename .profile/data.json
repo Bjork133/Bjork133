@@ -1,8 +1,8 @@
 {
- "key": "c6401c93",
+ "key": "e13c6123",
  "stars": 1,
- "contributions": 38,
- "repos": 7,
+ "contributions": 44,
+ "repos": 8,
  "followers": 0,
  "languages": [
   [
@@ -14,20 +14,24 @@
    140651
   ],
   [
+   "Rust",
+   97563
+  ],
+  [
    "CMake",
    43788
   ],
   [
-   "Rust",
-   19380
+   "CSS",
+   15534
   ],
   [
-   "QML",
-   8342
+   "JavaScript",
+   15130
   ],
   [
-   "C",
-   2889
+   "HTML",
+   12505
   ]
  ],
  "days": [
@@ -107,7 +111,7 @@
   ],
   [
    {
-    "c": 0,
+    "c": 6,
     "day": 6,
     "today": true
    },
@@ -120,7 +124,7 @@
   ]
  ],
  "streak": {
-  "current": 0,
+  "current": 1,
   "longest": 4
  },
  "pins": [],
@@ -132,6 +136,15 @@
    "fork": false,
    "stars": 1,
    "language": "C++",
+   "topics": []
+  },
+  {
+   "name": "raft",
+   "url": "https://github.com/Bjork133/raft",
+   "text": "Raft encrypter. file safety system",
+   "fork": false,
+   "stars": 0,
+   "language": "Rust",
    "topics": []
   },
   {
