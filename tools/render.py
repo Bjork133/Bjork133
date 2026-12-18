@@ -60,17 +60,20 @@ def clip(s: str, size: float, width: float) -> str:
     return s[:keep].rstrip() + "…"
 
 
-def style() -> str:
+def style(cyrillic: bool = True) -> str:
     lat = b64("mono-latin.woff2")
-    cyr = b64("mono-cyrillic.woff2")
-    return (
-        "<style>"
+    faces = (
         f'@font-face{{font-family:JBM;font-weight:400;src:url(data:font/woff2;base64,{lat}) format("woff2");'
         "unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF;}"
-        f'@font-face{{font-family:JBM;font-weight:400;src:url(data:font/woff2;base64,{cyr}) format("woff2");'
-        "unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}"
-        "text{font-family:JBM,ui-monospace,monospace}"
-        "</style>"
+    )
+    if cyrillic:
+        cyr = b64("mono-cyrillic.woff2")
+        faces += (
+            f'@font-face{{font-family:JBM;font-weight:400;src:url(data:font/woff2;base64,{cyr}) format("woff2");'
+            "unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}"
+        )
+    return (
+        "<style>" + faces + "text{font-family:JBM,ui-monospace,monospace}" + "</style>"
     )
 
 
@@ -93,7 +96,14 @@ def text(
     )
 
 
-def frame(width: int, height: int, title: str, inner: str, cut: int = 14) -> str:
+def frame(
+    width: int,
+    height: int,
+    title: str,
+    inner: str,
+    cut: int = 14,
+    cyrillic: bool = True,
+) -> str:
     path = (
         f"M0 0 H{width - cut} L{width} {cut} V{height} "
         f"H{cut} L0 {height - cut} Z"
@@ -102,11 +112,23 @@ def frame(width: int, height: int, title: str, inner: str, cut: int = 14) -> str
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}" role="img" aria-label="{esc(title)}">'
         f"<title>{esc(title)}</title>"
-        + style()
+        + style(cyrillic)
         + f'<path d="{path}" fill="{PANEL}" stroke="{LINE}" stroke-width="1"/>'
         + inner
         + "</svg>"
     )
+
+
+def button(label: str, url: str) -> str:
+    """A link chip: same chamfer and palette as the cards, arrow included."""
+    size = 12.5
+    width = round(tw(label, size) + 46)
+    height = 36
+    inner = (
+        text(14, 23, label, size=size, fill=TEXT)
+        + text(width - 12, 23, "↗", size=13, fill=AMBER, anchor="end")
+    )
+    return frame(width, height, f'{label} — {url}', inner, cut=8, cyrillic=False)
 
 
 def label(x: float, y: float, value: str, fill: str = AMBER, size: float = 12) -> str:
@@ -295,7 +317,9 @@ def fetch_repo(login: str, name: str) -> dict:
     return {"name": name, "description": None, "language": None}
 
 
-def write_readme(links: list[tuple[str, str]], projects: list[tuple[str, str, str]]) -> str:
+def write_readme(
+    buttons: list[tuple[str, str, str]], projects: list[tuple[str, str, str]]
+) -> str:
     rows = []
     for i in range(0, len(projects), 2):
         cells = "&nbsp;".join(
@@ -304,12 +328,15 @@ def write_readme(links: list[tuple[str, str]], projects: list[tuple[str, str, st
         )
         rows.append(f'<p align="center">{cells}</p>')
 
-    link_line = " · ".join(f'<a href="{url}">{esc(label)}</a>' for label, url in links)
+    links = "&nbsp;&nbsp;".join(
+        f'<a href="{url}"><img src="assets/{slug}.svg" height="36" alt="{esc(label)}"></a>'
+        for slug, label, url in buttons
+    )
     return f"""<div align="center">
 
 <img src="assets/hero.svg" width="100%" alt="Bjork — C++, Rust, Python">
 
-{link_line}
+{links}
 
 <img src="assets/about.svg" width="100%" alt="About">
 
@@ -351,6 +378,19 @@ def main() -> int:
         produced[slug] = project(meta, i + 1, empty)
         project_cards.append((slug, f"https://github.com/{login}/{name}", meta.get("name", name)))
 
+    socials = profile.get("socials", {}).get("items", [])
+    buttons = []
+    for item in socials:
+        icon = (item.get("icon") or "").replace("brand:", "")
+        label = item.get("label") or icon or "link"
+        url = item.get("url") or ""
+        slug = "btn-" + re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+        buttons.append((slug, label, url))
+    buttons.append(("btn-site", "site", "https://bjork133.github.io"))
+
+    for slug, label, url in buttons:
+        produced[slug] = button(label, url)
+
     for slug, svg in produced.items():
         (ASSETS / f"{slug}.svg").write_text(svg, encoding="utf-8")
 
@@ -360,13 +400,8 @@ def main() -> int:
         if old.suffix == ".svg" and old.name not in keep:
             old.unlink()
 
-    socials = [(item.get("label") or item.get("icon", ""), item.get("url", ""))
-               for item in profile.get("socials", {}).get("items", [])]
-    links = [(label.replace("brand:", ""), url) for label, url in socials]
-    links.append(("bjork133.github.io", "https://bjork133.github.io"))
-
     (ROOT / "README.md").write_text(
-        write_readme(links, project_cards), encoding="utf-8"
+        write_readme(buttons, project_cards), encoding="utf-8"
     )
     print(f"wrote {len(produced)} cards and README.md")
     return 0

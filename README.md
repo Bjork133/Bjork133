@@ -2,7 +2,7 @@
 
 <img src="assets/hero.svg" width="100%" alt="Bjork — C++, Rust, Python">
 
-<a href="https://t.me/Bjork133">telegram</a> · <a href="https://github.com/Bjork133">github</a> · <a href="https://bjork133.github.io">bjork133.github.io</a>
+<a href="https://t.me/Bjork133"><img src="assets/btn-telegram.svg" height="36" alt="telegram"></a>&nbsp;&nbsp;<a href="https://github.com/Bjork133"><img src="assets/btn-github.svg" height="36" alt="github"></a>&nbsp;&nbsp;<a href="https://bjork133.github.io"><img src="assets/btn-site.svg" height="36" alt="site"></a>
 
 <img src="assets/about.svg" width="100%" alt="About">
 
