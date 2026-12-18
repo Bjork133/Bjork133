@@ -280,13 +280,19 @@ def fetch_repo(login: str, name: str) -> dict:
     if token:
         headers["Authorization"] = f"Bearer {token}"
     url = f"https://api.github.com/repos/{login}/{name}"
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20) as r:
-            d = json.load(r)
-        return {"name": name, "description": d.get("description"), "language": d.get("language")}
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
-        print(f"  ! {name}: {exc}", file=sys.stderr)
-        return {"name": name, "description": None, "language": None}
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(
+                urllib.request.Request(url, headers=headers), timeout=30
+            ) as r:
+                d = json.load(r)
+            return {"name": name, "description": d.get("description"), "language": d.get("language")}
+        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
+            if attempt == 2:
+                print(f"  ! {name}: {exc}", file=sys.stderr)
+            else:
+                print(f"  · {name}: retrying after {exc}", file=sys.stderr)
+    return {"name": name, "description": None, "language": None}
 
 
 def write_readme(links: list[tuple[str, str]], projects: list[tuple[str, str, str]]) -> str:

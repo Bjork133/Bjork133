@@ -90,14 +90,19 @@
   "projects": {
     "source": "manual",
     "repos": [
-      "libcore",
-      "Bjork133",
-      "RAFT-encypter",
+      "raft",
+      "encui",
       "encui-py",
-      "conway-aes",
-      "encui"
+      "libcore"
     ],
-    "overrides": {},
+    "overrides": {
+      "encui": {
+        "description": "Terminal interface for the encrypter (Textual)"
+      },
+      "libcore": {
+        "description": "Ядро LibSorter — управление библиотекой"
+      }
+    },
     "empty": "No description yet.",
     "fork": "Fork"
   },

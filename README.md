@@ -8,9 +8,8 @@
 
 <img src="assets/stack.svg" width="100%" alt="Tech stack">
 
-<p align="center"><a href="https://github.com/Bjork133/libcore"><img src="assets/project-libcore.svg" width="49%" alt="libcore"></a>&nbsp;<a href="https://github.com/Bjork133/Bjork133"><img src="assets/project-bjork133.svg" width="49%" alt="Bjork133"></a></p>
-<p align="center"><a href="https://github.com/Bjork133/RAFT-encypter"><img src="assets/project-raft-encypter.svg" width="49%" alt="RAFT-encypter"></a>&nbsp;<a href="https://github.com/Bjork133/encui-py"><img src="assets/project-encui-py.svg" width="49%" alt="encui-py"></a></p>
-<p align="center"><a href="https://github.com/Bjork133/conway-aes"><img src="assets/project-conway-aes.svg" width="49%" alt="conway-aes"></a>&nbsp;<a href="https://github.com/Bjork133/encui"><img src="assets/project-encui.svg" width="49%" alt="encui"></a></p>
+<p align="center"><a href="https://github.com/Bjork133/raft"><img src="assets/project-raft.svg" width="49%" alt="raft"></a>&nbsp;<a href="https://github.com/Bjork133/encui"><img src="assets/project-encui.svg" width="49%" alt="encui"></a></p>
+<p align="center"><a href="https://github.com/Bjork133/encui-py"><img src="assets/project-encui-py.svg" width="49%" alt="encui-py"></a>&nbsp;<a href="https://github.com/Bjork133/libcore"><img src="assets/project-libcore.svg" width="49%" alt="libcore"></a></p>
 
 <img src="assets/stats.svg" width="100%" alt="GitHub activity">
 
