@@ -1,5 +1,5 @@
 {
- "key": "f405a0c4",
+ "key": "45f73b34",
  "stars": 1,
  "contributions": 73,
  "repos": 10,
@@ -18,20 +18,20 @@
    140651
   ],
   [
+   "HTML",
+   62670
+  ],
+  [
    "CMake",
    43788
   ],
   [
-   "JavaScript",
-   23726
-  ],
-  [
-   "HTML",
-   22036
+   "TypeScript",
+   31058
   ],
   [
    "CSS",
-   21791
+   17817
   ]
  ],
  "days": [
@@ -133,9 +133,13 @@
    {
     "c": 5,
     "day": 17,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 18,
     "today": true
    },
-   null,
    null
   ]
  ],
