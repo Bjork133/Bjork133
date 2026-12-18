@@ -21,7 +21,7 @@
   "hero": {
     "greeting": "Hi, I'm",
     "name": "Bjork",
-    "subtitle": "I build programs in C++, Rust and Pythom",
+    "subtitle": "I build programs in C++, Rust and Python",
     "typing": true,
     "avatarShape": "cookie12",
     "chips": [
