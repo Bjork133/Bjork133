@@ -119,16 +119,16 @@ def frame(
     )
 
 
-def button(label: str, url: str) -> str:
-    """A link chip: same chamfer and palette as the cards, arrow included."""
-    size = 12.5
-    width = round(tw(label, size) + 46)
-    height = 36
+def button(label: str, url: str, width: int = 272, height: int = 52) -> str:
+    """A wide link panel: same chamfer and palette as the cards, arrow included."""
+    size = 15
+    baseline = height / 2 + size * 0.35
     inner = (
-        text(14, 23, label, size=size, fill=TEXT)
-        + text(width - 12, 23, "↗", size=13, fill=AMBER, anchor="end")
+        f'<text x="{width / 2:.1f}" y="{baseline:.1f}" font-size="{size}" fill="{TEXT}" '
+        f'text-anchor="middle" letter-spacing="0.5">{esc(label)} '
+        f'<tspan fill="{AMBER}">↗</tspan></text>'
     )
-    return frame(width, height, f'{label} — {url}', inner, cut=8, cyrillic=False)
+    return frame(width, height, f'{label} — {url}', inner, cut=12, cyrillic=False)
 
 
 def label(x: float, y: float, value: str, fill: str = AMBER, size: float = 12) -> str:
@@ -296,6 +296,16 @@ def stats_block(data: dict, copy: dict) -> str:
     return frame(w, h, copy.get("title", "GitHub activity"), "".join(inner))
 
 
+CACHE_FILE = TOOLS / "repo-cache.json"
+
+
+def load_cache() -> dict:
+    try:
+        return json.loads(CACHE_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def fetch_repo(login: str, name: str) -> dict:
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "profile-render"}
     token = os.environ.get("GITHUB_TOKEN")
@@ -308,13 +318,22 @@ def fetch_repo(login: str, name: str) -> dict:
                 urllib.request.Request(url, headers=headers), timeout=30
             ) as r:
                 d = json.load(r)
-            return {"name": name, "description": d.get("description"), "language": d.get("language")}
+            meta = {"name": name, "description": d.get("description"), "language": d.get("language")}
+            cache = load_cache()
+            cache[name] = meta
+            CACHE_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            return meta
         except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
             if attempt == 2:
-                print(f"  ! {name}: {exc}", file=sys.stderr)
+                print(f"  ! {name}: {exc} (using cache)", file=sys.stderr)
             else:
                 print(f"  · {name}: retrying after {exc}", file=sys.stderr)
-    return {"name": name, "description": None, "language": None}
+    cached = load_cache().get(name, {})
+    return {
+        "name": name,
+        "description": cached.get("description"),
+        "language": cached.get("language"),
+    }
 
 
 def write_readme(
@@ -328,8 +347,8 @@ def write_readme(
         )
         rows.append(f'<p align="center">{cells}</p>')
 
-    links = "&nbsp;&nbsp;".join(
-        f'<a href="{url}"><img src="assets/{slug}.svg" height="36" alt="{esc(label)}"></a>'
+    links = "&nbsp;".join(
+        f'<a href="{url}"><img src="assets/{slug}.svg" width="32.3%" alt="{esc(label)}"></a>'
         for slug, label, url in buttons
     )
     return f"""<div align="center">
@@ -389,7 +408,9 @@ def main() -> int:
     buttons.append(("btn-site", "site", "https://bjork133.github.io"))
 
     for slug, label, url in buttons:
-        produced[slug] = button(label, url)
+        gap = 12
+        width = (840 - gap * (len(buttons) - 1)) // len(buttons)
+        produced[slug] = button(label, url, width=width)
 
     for slug, svg in produced.items():
         (ASSETS / f"{slug}.svg").write_text(svg, encoding="utf-8")

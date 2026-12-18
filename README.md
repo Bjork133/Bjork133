@@ -2,7 +2,7 @@
 
 <img src="assets/hero.svg" width="100%" alt="Bjork — C++, Rust, Python">
 
-<a href="https://t.me/Bjork133"><img src="assets/btn-telegram.svg" height="36" alt="telegram"></a>&nbsp;&nbsp;<a href="https://github.com/Bjork133"><img src="assets/btn-github.svg" height="36" alt="github"></a>&nbsp;&nbsp;<a href="https://bjork133.github.io"><img src="assets/btn-site.svg" height="36" alt="site"></a>
+<a href="https://t.me/Bjork133"><img src="assets/btn-telegram.svg" width="32.3%" alt="telegram"></a>&nbsp;<a href="https://github.com/Bjork133"><img src="assets/btn-github.svg" width="32.3%" alt="github"></a>&nbsp;<a href="https://bjork133.github.io"><img src="assets/btn-site.svg" width="32.3%" alt="site"></a>
 
 <img src="assets/about.svg" width="100%" alt="About">
 

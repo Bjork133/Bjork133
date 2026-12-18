@@ -1,0 +1,22 @@
+{
+  "raft": {
+    "name": "raft",
+    "description": "Raft encrypter. file safety system",
+    "language": "Rust"
+  },
+  "encui": {
+    "name": "encui",
+    "description": "Terminal interface for the encrypter (Textual)",
+    "language": "Rust"
+  },
+  "encui-py": {
+    "name": "encui-py",
+    "description": "Python Textual port of encui + conway-aes",
+    "language": "Python"
+  },
+  "libcore": {
+    "name": "libcore",
+    "description": "Ядро LibSorter — управление библиотекой",
+    "language": "C++"
+  }
+}
