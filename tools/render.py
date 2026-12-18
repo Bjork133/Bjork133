@@ -9,6 +9,7 @@ then writes assets/*.svg and README.md. Standard library only.
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import math
 import os
@@ -337,33 +338,35 @@ def fetch_repo(login: str, name: str) -> dict:
 
 
 def write_readme(
-    buttons: list[tuple[str, str, str]], projects: list[tuple[str, str, str]]
+    buttons: list[tuple[str, str, str]],
+    projects: list[tuple[str, str, str]],
+    files: dict[str, str],
 ) -> str:
     rows = []
     for i in range(0, len(projects), 2):
         cells = "&nbsp;".join(
-            f'<a href="{url}"><img src="assets/{slug}.svg" width="49%" alt="{esc(title)}"></a>'
+            f'<a href="{url}"><img src="assets/{files[slug]}" width="49%" alt="{esc(title)}"></a>'
             for slug, url, title in projects[i : i + 2]
         )
         rows.append(f'<p align="center">{cells}</p>')
 
     links = "&nbsp;".join(
-        f'<a href="{url}"><img src="assets/{slug}.svg" width="32.3%" alt="{esc(label)}"></a>'
+        f'<a href="{url}"><img src="assets/{files[slug]}" width="32.3%" alt="{esc(label)}"></a>'
         for slug, label, url in buttons
     )
     return f"""<div align="center">
 
-<img src="assets/hero.svg" width="100%" alt="Bjork — C++, Rust, Python">
+<img src="assets/{files['hero']}" width="100%" alt="Bjork — C++, Rust, Python">
 
 {links}
 
-<img src="assets/about.svg" width="100%" alt="About">
+<img src="assets/{files['about']}" width="100%" alt="About">
 
-<img src="assets/stack.svg" width="100%" alt="Tech stack">
+<img src="assets/{files['stack']}" width="100%" alt="Tech stack">
 
 {chr(10).join(rows)}
 
-<img src="assets/stats.svg" width="100%" alt="GitHub activity">
+<img src="assets/{files['stats']}" width="100%" alt="GitHub activity">
 
 </div>
 """
@@ -412,17 +415,22 @@ def main() -> int:
         width = (840 - gap * (len(buttons) - 1)) // len(buttons)
         produced[slug] = button(label, url, width=width)
 
+    # content hashes in the names: GitHub serves /raw assets from a long cache,
+    # so a changed card must change its URL or visitors keep the old picture
+    files = {}
     for slug, svg in produced.items():
-        (ASSETS / f"{slug}.svg").write_text(svg, encoding="utf-8")
+        digest = hashlib.sha1(svg.encode("utf-8")).hexdigest()[:8]
+        name = f"{slug}-{digest}.svg"
+        files[slug] = name
+        (ASSETS / name).write_text(svg, encoding="utf-8")
 
-    # the scaffold's MD3 cards and the "made with" credit are not used any more
-    keep = {f"{slug}.svg" for slug in produced}
+    keep = set(files.values())
     for old in ASSETS.iterdir():
         if old.suffix == ".svg" and old.name not in keep:
             old.unlink()
 
     (ROOT / "README.md").write_text(
-        write_readme(buttons, project_cards), encoding="utf-8"
+        write_readme(buttons, project_cards, files), encoding="utf-8"
     )
     print(f"wrote {len(produced)} cards and README.md")
     return 0
