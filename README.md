@@ -1,16 +1,23 @@
 <div align="center">
 
-<img src="assets/hero-421fbc1e.svg" width="100%" alt="Bjork — C++, Rust, Python">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Hi, I&#x27;m Bjork"></picture>
 
-<a href="https://t.me/Bjork133"><img src="assets/btn-telegram-69d9508c.svg" width="32.3%" alt="telegram"></a>&nbsp;<a href="https://github.com/Bjork133"><img src="assets/btn-github-1a309068.svg" width="32.3%" alt="github"></a>&nbsp;<a href="https://bjork133.github.io"><img src="assets/btn-site-f8665a4b.svg" width="32.3%" alt="site"></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-l-dark.svg"><img src="assets/social-l-light.svg" width="32.930%" alt=""></picture><a href="https://t.me/Bjork133"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-1-dark.svg"><img src="assets/social-1-light.svg" width="18.122%" alt="telegram"></picture></a><a href="https://github.com/Bjork133"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-2-dark.svg"><img src="assets/social-2-light.svg" width="16.014%" alt="github"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-r-dark.svg"><img src="assets/social-r-light.svg" width="32.930%" alt=""></picture>
 
-<img src="assets/about-ef7619e9.svg" width="100%" alt="About">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg"><img src="assets/about-light.svg" width="100%" alt="About me"></picture>
 
-<img src="assets/stack-6cda6f0d.svg" width="100%" alt="Tech stack">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Tech stack"></picture>
 
-<p align="center"><a href="https://github.com/Bjork133/raft"><img src="assets/project-raft-3b8d3dbf.svg" width="49%" alt="raft"></a>&nbsp;<a href="https://github.com/Bjork133/encui"><img src="assets/project-encui-e4447021.svg" width="49%" alt="encui"></a></p>
-<p align="center"><a href="https://github.com/Bjork133/encui-py"><img src="assets/project-encui-py-756b7a4e.svg" width="49%" alt="encui-py"></a>&nbsp;<a href="https://github.com/Bjork133/libcore"><img src="assets/project-libcore-e97afb42.svg" width="49%" alt="libcore"></a></p>
+<a href="https://github.com/Bjork133/raft"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-raft-dark.svg"><img src="assets/project-raft-light.svg" width="49%" alt="raft"></picture></a>&nbsp;<a href="https://github.com/Bjork133/encui"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-encui-dark.svg"><img src="assets/project-encui-light.svg" width="49%" alt="encui"></picture></a>
 
-<img src="assets/stats-88349cce.svg" width="100%" alt="GitHub activity">
+<a href="https://github.com/Bjork133/encui-py"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-encui-py-dark.svg"><img src="assets/project-encui-py-light.svg" width="49%" alt="encui-py"></picture></a>&nbsp;<a href="https://github.com/Bjork133/libcore"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-libcore-dark.svg"><img src="assets/project-libcore-light.svg" width="49%" alt="libcore"></picture></a>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="GitHub activity"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg"><img src="assets/streak-light.svg" width="100%" alt="Streak"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/wave-dark.svg"><img src="assets/wave-light.svg" width="100%" alt=""></picture>
+
+<a href="https://metawka.github.io/expressive-profile/?from=Bjork133"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/credit-dark.svg"><img src="assets/credit-light.svg" width="auto" alt="Made with Expressive Profile"></picture></a>
 
 </div>
