@@ -1,8 +1,8 @@
 {
- "key": "b1b1cf28",
+ "key": "e4319e18",
  "stars": 1,
- "contributions": 121,
- "repos": 10,
+ "contributions": 140,
+ "repos": 13,
  "followers": 0,
  "languages": [
   [
@@ -10,12 +10,16 @@
    430956
   ],
   [
+   "Python",
+   392477
+  ],
+  [
    "C++",
    250301
   ],
   [
-   "Python",
-   156053
+   "QML",
+   181636
   ],
   [
    "HTML",
@@ -28,10 +32,6 @@
   [
    "CMake",
    43788
-  ],
-  [
-   "CSS",
-   18597
   ]
  ],
  "days": [
@@ -116,7 +116,7 @@
     "today": false
    },
    {
-    "c": 2,
+    "c": 21,
     "day": 28,
     "today": true
    },
@@ -140,6 +140,33 @@
    "fork": false,
    "stars": 1,
    "language": "C++",
+   "topics": []
+  },
+  {
+   "name": "terminal-ascii",
+   "url": "https://github.com/Bjork133/terminal-ascii",
+   "text": "Terminal ASCII widget for Serpantinum: runs a terminal command and plays its output as a live ASCII animation",
+   "fork": false,
+   "stars": 0,
+   "language": "Python",
+   "topics": []
+  },
+  {
+   "name": "claude-multitool",
+   "url": "https://github.com/Bjork133/claude-multitool",
+   "text": "Claude Code multitool: AI balance tracking, Russia connectivity check, custom endpoint/API/model setup",
+   "fork": false,
+   "stars": 0,
+   "language": "Python",
+   "topics": []
+  },
+  {
+   "name": "serpantinum-compositor-settings",
+   "url": "https://github.com/Bjork133/serpantinum-compositor-settings",
+   "text": "Fork of compositor settings plugin for Serpantinum with shell opacity and blur support",
+   "fork": false,
+   "stars": 0,
+   "language": "Python",
    "topics": []
   },
   {
