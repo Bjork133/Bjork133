@@ -1,7 +1,7 @@
 {
- "key": "403e7ec7",
+ "key": "b1b1cf28",
  "stars": 1,
- "contributions": 119,
+ "contributions": 121,
  "repos": 10,
  "followers": 0,
  "languages": [
@@ -23,7 +23,7 @@
   ],
   [
    "TypeScript",
-   48837
+   48881
   ],
   [
    "CMake",
@@ -116,7 +116,7 @@
     "today": false
    },
    {
-    "c": 0,
+    "c": 2,
     "day": 28,
     "today": true
    },
@@ -128,7 +128,7 @@
   ]
  ],
  "streak": {
-  "current": 1,
+  "current": 2,
   "longest": 4
  },
  "pins": [],
@@ -179,8 +179,8 @@
    "topics": []
   },
   {
-   "name": "RAFT-encypter",
-   "url": "https://github.com/Bjork133/RAFT-encypter",
+   "name": "RAFT-encrypter",
+   "url": "https://github.com/Bjork133/RAFT-encrypter",
    "text": "",
    "fork": false,
    "stars": 0,
