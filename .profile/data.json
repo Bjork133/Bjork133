@@ -1,8 +1,8 @@
 {
- "key": "8c480fed",
+ "key": "7ee677f6",
  "stars": 1,
- "contributions": 157,
- "repos": 14,
+ "contributions": 160,
+ "repos": 15,
  "followers": 0,
  "languages": [
   [
@@ -19,7 +19,7 @@
   ],
   [
    "QML",
-   229936
+   233966
   ],
   [
    "HTML",
@@ -131,7 +131,7 @@
     "today": false
    },
    {
-    "c": 0,
+    "c": 3,
     "day": 31,
     "today": true
    },
@@ -140,7 +140,7 @@
   ]
  ],
  "streak": {
-  "current": 0,
+  "current": 1,
   "longest": 4
  },
  "pins": [],
@@ -152,6 +152,15 @@
    "fork": false,
    "stars": 1,
    "language": "C++",
+   "topics": []
+  },
+  {
+   "name": "lang-change-plugin",
+   "url": "https://github.com/Bjork133/lang-change-plugin",
+   "text": "Serpantinum plugin: switches the keyboard layout to English when a terminal window opens",
+   "fork": false,
+   "stars": 0,
+   "language": "QML",
    "topics": []
   },
   {
