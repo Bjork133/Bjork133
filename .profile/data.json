@@ -1,5 +1,5 @@
 {
- "key": "323d5351",
+ "key": "8c480fed",
  "stars": 1,
  "contributions": 157,
  "repos": 14,
@@ -128,15 +128,19 @@
    {
     "c": 0,
     "day": 30,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 31,
     "today": true
    },
-   null,
    null,
    null
   ]
  ],
  "streak": {
-  "current": 3,
+  "current": 0,
   "longest": 4
  },
  "pins": [],
